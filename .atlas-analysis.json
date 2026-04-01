@@ -1,0 +1,71 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "reval",
+  "projectDescription": "A Go library providing evaluation metrics for ranking and retrieval, including Precision, Recall, NDCG, ROUGE, and BERTScore.",
+  "theme": "luma",
+  "primaryColor": "#ffffff",
+  "lightColor": "#74d7ed",
+  "darkColor": "#38484e",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Metrics Reference",
+            "pages": [
+              "metrics/precision",
+              "metrics/recall",
+              "metrics/ndcg",
+              "metrics/rouge",
+              "metrics/bert-score"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/ranking-evaluation",
+              "guides/text-generation-evaluation"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Precision@K, Average Precision, and Mean Average Precision for ranking evaluation",
+    "Recall@K for measuring retrieval completeness",
+    "NDCG (Normalized Discounted Cumulative Gain) with graded relevance support",
+    "ROUGE-1, ROUGE-L, and ROUGE-Lsum for text summarization evaluation",
+    "BERTScore using vector embeddings for semantic similarity measurement",
+    "Helper utilities: F1, FBeta, LCS, Overlap, DotProduct, L2Norm, Normalize",
+    "Zero external dependencies — pure Go standard library",
+    "Floating-point comparison utilities (IsClose, IsZero) for robust testing"
+  ],
+  "publicApiSurface": [
+    "Precision(predicted []string, relevance map[string]int, k int) float64",
+    "AveragePrecision(predicted []string, relevance map[string]int, k int) float64",
+    "MeanAveragePrecision(results []QueryResult, k int) float64",
+    "Recall(predicted []string, relevance map[string]int, k int) float64",
+    "NDCG(predicted []string, relevance map[string]int, k int) float64",
+    "DCG(relevance []int) float64",
+    "ROUGE1(candidates, refs []string) (precision, recall, f1 float64)",
+    "ROUGEL(candidates, refs []string) (precision, recall, f1 float64)",
+    "ROUGELsum(candidates, refs [][]string) (precision, recall, f1 float64)",
+    "BERTScore(candidates, refs [][]float64) (precision, recall, f1 float64)",
+    "F1(precision, recall float64) float64",
+    "FBeta(precision, recall, beta float64) float64",
+    "Overlap(a, b []string) int",
+    "LCS(a, b []string) int",
+    "DotProduct(a, b []float64) float64",
+    "L2Norm(a []float64) float64",
+    "Normalize(a []float64) []float64",
+    "IsClose(a, b float64) bool",
+    "IsZero(a float64) bool",
+    "QueryResult{Predicted []string, Relevance map[string]int}"
+  ]
+}

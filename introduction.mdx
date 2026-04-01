@@ -1,0 +1,66 @@
+---
+title: "Introduction"
+description: "reval — evaluation metrics for ranking and retrieval in Go"
+---
+
+`reval` is a pure Go library for computing standard evaluation metrics used in information retrieval and natural language generation. It has zero external dependencies — only the Go standard library.
+
+<Note>
+  The module path is `github.com/itsubaki/reval`. All exported functions live in the `reval` package.
+</Note>
+
+## When to use reval
+
+`reval` is useful when you need to measure the quality of systems that rank or generate text:
+
+- **Search engines** — measure how well results match user intent with Precision@K, MAP, and NDCG
+- **Recommendation systems** — evaluate ranked item lists against known relevant items
+- **Text summarizers** — compare generated summaries to reference text using ROUGE
+- **RAG pipelines** — assess retrieval quality and generation quality in a single library
+
+## Metric families
+
+reval provides five metric families:
+
+| Family | Functions | Use case |
+|---|---|---|
+| **Precision / MAP** | `Precision`, `AveragePrecision`, `MeanAveragePrecision` | Ranking quality — how many top results are relevant |
+| **Recall** | `Recall` | Coverage — how many relevant items were retrieved |
+| **NDCG** | `NDCG`, `DCG` | Graded ranking quality with position discounting |
+| **ROUGE** | `ROUGE1`, `ROUGEL`, `ROUGELsum` | Text overlap between generated and reference text |
+| **BERTScore** | `BERTScore` | Semantic similarity using dense vector embeddings |
+
+<Tip>
+  All ranking metrics accept graded (integer) relevance scores, not just binary labels. This lets you express degrees of relevance rather than a simple relevant/not-relevant judgment.
+</Tip>
+
+## Module path
+
+Install and import the library using the module path `github.com/itsubaki/reval`:
+
+```bash
+go get github.com/itsubaki/reval
+```
+
+```go
+import "github.com/itsubaki/reval"
+```
+
+The library requires Go 1.24.5 or later.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install reval and compute your first metric in minutes.
+  </Card>
+  <Card title="Precision & MAP" icon="bullseye" href="/metrics/precision">
+    Precision@K, Average Precision, and Mean Average Precision.
+  </Card>
+  <Card title="ROUGE" icon="paragraph" href="/metrics/rouge">
+    ROUGE-1, ROUGE-L, and ROUGE-Lsum for text overlap scoring.
+  </Card>
+  <Card title="BERTScore" icon="brain" href="/metrics/bert-score">
+    Semantic similarity scoring with dense vector embeddings.
+  </Card>
+</CardGroup>

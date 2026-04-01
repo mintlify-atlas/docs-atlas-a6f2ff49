@@ -1,97 +1,45 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "reval"
+description: "Evaluation metrics for ranking and retrieval — a pure Go library with no external dependencies."
 ---
 
-## Setting up
+`reval` is a Go library that provides standard evaluation metrics for information retrieval and natural language generation tasks. It covers ranking quality (Precision, Recall, NDCG), text overlap (ROUGE), and semantic similarity (BERTScore) — all in a single package with zero dependencies.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install the library and run your first evaluation in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Metrics Reference" icon="function" href="/metrics/precision">
+    Full API documentation for every exported function and type.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Ranking Evaluation Guide" icon="ranking-star" href="/guides/ranking-evaluation">
+    Learn how to measure search and recommendation quality end-to-end.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Text Generation Guide" icon="text" href="/guides/text-generation-evaluation">
+    Evaluate summarization and generation output with ROUGE and BERTScore.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What's included
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="Precision & Recall" icon="bullseye" href="/metrics/precision">
+    Precision@K, Average Precision, Mean Average Precision, and Recall@K.
+  </Card>
+  <Card title="NDCG" icon="chart-line" href="/metrics/ndcg">
+    Normalized Discounted Cumulative Gain with graded relevance support.
+  </Card>
+  <Card title="ROUGE" icon="paragraph" href="/metrics/rouge">
+    ROUGE-1, ROUGE-L, and ROUGE-Lsum for text summarization evaluation.
+  </Card>
+  <Card title="BERTScore" icon="brain" href="/metrics/bert-score">
+    Semantic similarity scoring using dense vector embeddings.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Key properties
 
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+- **Zero dependencies** — only the Go standard library
+- **Graded relevance** — all ranking metrics accept integer relevance scores, not just binary labels
+- **Precision, recall, and F1** — ROUGE and BERTScore return all three components
+- **Floating-point safe** — built-in `IsClose` and `IsZero` helpers for reliable numeric comparisons
